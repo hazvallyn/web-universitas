@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Universitas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CDN Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+<!-- Navbar -->
+<header>
+  <nav class="navbar">
+    <div class="logo">Universitas</div>
+    <ul>
+      <li><a href="#beranda">Beranda</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropbtn">Informasi</a>
+        <div class="dropdown-content">
+          <a href="#profil">Profil</a>
+          <a href="#artikelpopuler">Artikel Populer</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="#" class="dropbtn">Fakultas</a>
+        <div class="dropdown-content">
+          <a href="#fakultasilmukomputer">Fakultas Ilmu Komputer</a>
+          <a href="#fakultasekonomidanbisnis">Fakultas Ekonomi dan Bisnis</a>
+          <a href="#fakultasteknik">Fakultas Teknik</a>
+          <a href="#fakultaskedokteran">Fakultas Kedokteran</a>
+        </div>
+      </li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <!-- Search box dengan ikon -->
+    <div class="search-container">
+      <input type="text" placeholder="Cari..">
+      <i class="fa fa-search"></i>
+    </div>
+  </nav>
+</header>
+
+<!-- Section Universitas -->
+<section id="universitas" class="hero">
+  <div class="hero-content p-6">
+    <h1>Universitas</h1>
+    <p>
+      Universitas adalah institusi yang memberikan pendidikan tinggi yang bertujuan untuk membentuk individu yang berkompeten dalam berbagai bidang.
+      Universitas juga memiliki peran dalam mendorong pengembangan keilmuan dan kontribusi yang berkelanjutan terhadap masyarakat.
+    </p>
+  </div>
+</section>
+
+<!-- Section Beranda -->
+<section id="beranda" class="py-16 bg-[#3c81c7] min-h-[690px]">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center min-h-[600px]">
+    <!-- Gambar -->
+    <div class="mahasiswauniversitas-image">
+      <img src="mahasiswauniversitas.jpg" alt="Gambar Mahasiswa Universitas" class="rounded-lg shadow-md"> 
+    </div>
+    <!-- Teks -->
+    <div class="section-text">
+      <h2 class="text-3xl font-bold text-white-700 mb-4">Sejarah Universitas</h2>
+      <p class="text-white-700 leading-relaxed">
+        Universitas ini berdiri pada tahun 1985 dengan tujuan mencetak generasi penerus bangsa yang tidak hanya cerdas intelektual, tetapi juga berintegritas tinggi, berkarakter kuat, serta mampu bersaing global. 
+        Pada awalnya universitas ini hanya berupa kampus kecil dengan jumlah mahasiswa dan program studi terbatas. 
+        Namun seiring waktu, universitas berkembang pesat hingga akhirnya menjelma menjadi salah satu pusat pendidikan unggulan di Indonesia. 
+        Selama lebih tiga dekade, kampus ini berinovasi dalam bidang akademik, melakukan penelitian relevan dengan kebutuhan zaman, serta pengabdian kepada masyarakat sebagai wujud kontribusi bagi bangsa. 
+        Dengan komitmen tersebut, universitas kini menjadi rumah kedua ribuan mahasiswa dari berbagai daerah di Indonesia, bahkan menarik perhatian mahasiswa luar negeri, sehingga benar-benar menjadi wadah pembentukan insan unggul berdaya saing global.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Section Profil Universitas -->
+<section id="profil" class="bg-blue-600 text-white text-center flex flex-col justify-center items-center min-h-screen px-6">
+  <h3 class="uppercase tracking-widest text-sm mb-2 font-bold">Infografis</h3>
+  <h2 class="uppercase text-3xl font-bold mb-6">Profil Universitas</h2>
+<!-- Garis -->
+  <div class="line"></div>   
+<!-- Grid Statistik -->
+  <div class="grid grid-cols-2 gap-10 max-w-4xl w-full">
+    <!-- Fakultas -->
+    <div class="flex flex-col items-center">
+      <div class="stat-number text-4xl font-bold text-yellow-400 leading-tight" data-target="4">0</div>
+      <div class="text-base font-bold">Fakultas</div>
+    </div>
+    <!-- Program Studi -->
+    <div class="flex flex-col items-center">
+      <div class="stat-number text-4xl font-bold text-yellow-400 leading-tight" data-target="24">0</div>
+      <div class="text-base font-bold">Program Studi</div>
+    </div>
+    <!-- Guru Besar -->
+    <div class="flex flex-col items-center">
+      <div class="stat-number text-4xl font-bold text-yellow-400 leading-tight" data-target="13">0</div>
+      <div class="text-base font-bold">Guru Besar</div>
+    </div>
+    <!-- Kemitraan Kampus -->
+     <div class="flex flex-col items-center">
+      <div class="stat-number text-4xl font-bold text-yellow-400 leading-tight" data-target="100" data-plus="+">0</div>
+      <div class="text-base font-bold">Kemitraan Kampus</div>
+    </div>
+    <!-- Mahasiswa -->
+    <div class="flex flex-col items-center col-span-2">
+      <div class="stat-number text-5xl font-bold text-yellow-400 leading-tight" data-target="10000" data-plus="+">0</div>
+      <div class="text-base font-bold">Mahasiswa</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Artikel Populer -->
+<section id="artikelpopuler" class="bg-[#004c99] py-12 px-6">
+  <h2 class="text-center text-white text-3xl font-bold mb-10">Artikel Populer</h2>
+  <!-- Grid wrapper untuk 3 artikel -->
+  <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+    <!-- Card 1 -->
+    <article class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
+      <div class="relative">
+        <img src="rektor.jpeg" alt="gambar rektor" class="w-full h-52 object-cover"
+             onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Image+not+available';">
+        <div class="absolute top-2 right-2 bg-white/90 text-gray-800 text-sm px-2 py-1 rounded flex items-center gap-1 shadow">
+          <i class="fa fa-eye"></i> 23
+        </div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-lg mb-2">Rektor Universitas Sampaikan Pesan Inspiratif dalam Lecturer Gathering</h3>
+        <p class="artikel-deskripsi text-gray-600 text-sm mb-4">Momentum Lecturer Gathering menjadi ajang penting bagi Rektor Universitas dalam menyampaikan pesan motivasi untuk memperkuat semangat akademik dan kolaborasi.</p>
+        <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+      </div>
+    </article>
+     <!-- Card 2 -->
+    <article class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
+      <div class="relative">
+        <img src="berprestasi.jpeg" alt="gambar berprestasi" class="w-full h-52 object-cover"
+             onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Image+not+available';">
+        <div class="absolute top-2 right-2 bg-white/90 text-gray-800 text-sm px-2 py-1 rounded flex items-center gap-1 shadow">
+          <i class="fa fa-eye"></i> 18
+        </div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-lg mb-2">Prestasi Gemilang Mahasiswa Universitas</h3>
+        <p class="artikel-deskripsi text-gray-600 text-sm mb-4">Mahasiswa Universitas terus menorehkan prestasi gemilang, baik di bidang akademik maupun non-akademik, menjadi inspirasi bagi seluruh sivitas kampus.</p>
+        <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+      </div>
+    </article>
+    <!-- Card 3 -->
+    <article class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
+      <div class="relative">
+        <img src="festival.jpeg" alt="gambar festival" class="w-full h-52 object-cover"
+             onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Image+not+available';">
+        <div class="absolute top-2 right-2 bg-white/90 text-gray-800 text-sm px-2 py-1 rounded flex items-center gap-1 shadow">
+          <i class="fa fa-eye"></i> 9
+        </div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-lg mb-2">Festival Universitas: Awali Perjalanan Mahasiswa Baru dengan Inspirasi dan Perayaan Spektakuler</h3>
+        <p class="artikel-deskripsi text-gray-600 text-sm mb-4">Dengan digelarnya Festival 2025, Universitas menandai dimulainya perjalanan mahasiswa baru secara resmi. Melalui acara yang spektakuler dan penuh makna, Universitas berkomitmen membekali mereka dengan semangat, iman, dan karakter yang kuat.</p>
+         <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+      </div>
+    </article>
+
+    </div> <!-- Tutup div grid -->
+
+  <!-- Tombol lihat artikel lainnya --> 
+    <div class="flex justify-center mt-8">
+    <a href="artikel.html" class="btn-lihat">Lihat Artikel Lainnya</a>
+  </div>
+</section>
+<!-- Tutup Section Artikel Populer -->
+
+  <!-- Section Fakultas Ilmu Komputer -->
+<section id="fakultasilmukomputer" class="py-16 bg-[#1E5DF5] min-h-[690px]">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center min-h-[600px]">
+    <!-- Gambar -->
+    <div class="fik-image">
+      <img src="fik.jpeg" alt="gambar fik" class="rounded-lg shadow-md"> 
+    </div>
+    <!-- Teks -->
+    <div class="section-text">
+      <h2 class="text-3xl font-bold text-white-700 mb-4">Fakultas Ilmu Komputer</h2>
+      <p class="text-white-700 leading-relaxed">
+        Fakultas Ilmu Komputer merupakan pusat pendidikan dan penelitian di bidang teknologi informasi yang berfokus pada pengembangan sumber daya manusia unggul, inovatif, dan adaptif terhadap era digital. 
+        Dengan dukungan program studi yang relevan, tenaga pengajar berkompeten, fasilitas laboratorium modern, serta kemitraan dengan industri, 
+        fakultas ini berkomitmen mencetak lulusan yang tidak hanya menguasai teori, tetapi juga mampu menghadirkan solusi kreatif dan berdaya saing global dalam dunia teknologi.
+      </p>
+      <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+    </div>
+  </div>
+</section>
+<!-- Tutup Section Fakultas Ilmu Komputer -->
+
+<!-- Section Fakultas Ekonomi dan Bisnis -->
+<section id="fakultasekonomidanbisnis" class="py-16 bg-[#1E5DF5] min-h-[690px]">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center min-h-[600px]">
+    <!-- Gambar -->
+    <div class="feb-image">
+      <img src="feb.jpeg" alt="gambar feb" class="rounded-lg shadow-md"> 
+    </div>
+    <!-- Teks -->
+    <div class="section-text">
+      <h2 class="text-3xl font-bold text-white-700 mb-4">Fakultas Ekonomi dan Bisnis</h2>
+      <p class="text-white-700 leading-relaxed">
+        Fakultas Ekonomi dan Bisnis merupakan pusat pendidikan yang berfokus pada pengembangan ilmu ekonomi, manajemen, dan akuntansi dengan 
+        dukungan kurikulum inovatif, tenaga pengajar berpengalaman, serta fasilitas modern. Fakultas ini berkomitmen mencetak lulusan yang 
+        unggul, adaptif, dan profesional, siap menghadapi tantangan global serta berkontribusi nyata bagi dunia usaha dan masyarakat.
+      </p>
+      <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+    </div>
+  </div>
+</section>
+<!-- Tutup Section Fakultas Ekonomi & Bisnis -->
+
+<!-- Section Fakultas Teknik -->
+<section id="fakultasteknik" class="py-16 bg-[#1E5DF5] min-h-[690px]">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center min-h-[600px]">
+    <!-- Gambar -->
+    <div class="teknik-image">
+      <img src="teknik.jpeg" alt="gambar teknik" class="rounded-lg shadow-md"> 
+    </div>
+    <!-- Teks -->
+    <div class="section-text">
+      <h2 class="text-3xl font-bold text-white-700 mb-4">Fakultas Teknik</h2>
+      <p class="text-white-700 leading-relaxed">
+        Fakultas Teknik merupakan pusat pendidikan dan penelitian di bidang rekayasa yang berfokus pada pengembangan inovasi teknologi 
+        serta solusi praktis bagi masyarakat. Dengan program studi yang relevan, tenaga pengajar kompeten, dan fasilitas laboratorium modern, 
+        fakultas ini berkomitmen mencetak lulusan yang kreatif, profesional, dan berdaya saing global untuk menghadapi tantangan industri 
+        di era modern.
+      </p>
+      <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+    </div>
+  </div>
+</section>
+<!-- Tutup Section Fakultas Teknik -->
+
+<!-- Section Fakultas Kedokteran -->
+<section id="fakultaskedokteran" class="py-16 bg-[#1E5DF5] min-h-[690px]">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center min-h-[600px]">
+    <!-- Gambar -->
+    <div class="kedokteran-image">
+      <img src="kedokteran.jpeg" alt="gambar kedokteran" class="rounded-lg shadow-md"> 
+    </div>
+    <!-- Teks -->
+    <div class="section-text">
+      <h2 class="text-3xl font-bold text-white-700 mb-4">Fakultas Kedokteran</h2>
+      <p class="text-white-700 leading-relaxed">
+        Fakultas Kedokteran merupakan pusat pendidikan, penelitian, dan pengabdian di bidang kesehatan yang berfokus pada 
+        pembentukan tenaga medis profesional, berintegritas, dan beretika tinggi. Dengan dukungan kurikulum berbasis kompetensi, 
+        \tenaga pengajar berpengalaman, rumah sakit pendidikan, serta fasilitas laboratorium modern, fakultas ini berkomitmen 
+        mencetak dokter dan tenaga kesehatan yang unggul, adaptif, serta siap memberikan kontribusi nyata bagi peningkatan kualitas 
+        kesehatan masyarakat di tingkat nasional maupun global.
+      </p>
+      <a href="artikel.html" class="btn-lihat font-semibold">Selengkapnya ➜</a>
+    </div>
+  </div>
+</section>
+<!-- Tutup Section Fakultas Kedokteran -->
+
+<!-- SECTION KONTAK -->
+<section id="kontak" class="py-16 bg-[#004c99] min-h-[690px]">
+  <div class="title-with-lines">
+    <span>UNIVERSITAS</span>
+  </div>
+    <!-- Gambar -->
+     <div class="logo-container">
+      <img src="logo universitas.png" alt="gambar logo universitas">
+     </div>
+    </section>
+
+<script src="script.js"></script>
+</body>
+</html>

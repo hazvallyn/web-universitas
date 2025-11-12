@@ -1,0 +1,617 @@
+html {
+  scroll-behavior: smooth;
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: 'Segoe UI', Arial, sans-serif; 
+}
+
+body {
+  background-color: white; 
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #004c99;
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+.navbar li {
+  position: relative;
+}
+
+.navbar a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: white;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  background-color: #ffffff22;
+}
+
+/* Dropdown */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #5288e5;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 0 0 6px 6px;
+}
+
+.dropdown-content a {
+  padding: 10px 15px;
+  text-align: left;
+  border-radius: 0;
+}
+
+.dropdown-content a:hover {
+  background-color: #004c99;
+}
+
+.dropdown.open .dropdown-content {
+  display: block;
+}
+
+/* Search box */
+.search-container {
+  position: relative;
+  display: inline-block;
+}
+
+.search-container input {
+  width: 200px;
+  padding: 6px 6px 6px 30px;
+  border-radius: 4px;
+  border: none;
+}
+
+.search-container i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: gray;
+  pointer-events: none;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  background: url('universitas.jpg') center/cover no-repeat;
+  height: 100vh;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+/* ================= BERANDA (Sejarah Universitas) ================= */
+.section {
+  width: 100%;
+  min-height: 100vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; 
+  padding: 60px 20px;
+}
+
+.section img {
+  width: 600px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+
+.section-text {
+  max-width: 600px;
+}
+
+.section-text h2 {
+  font-size: 40px;
+  color: white;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.section-text p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: white;
+  text-align: justify;
+}
+
+/* ================= INFORMASI (PROFIL UNIVERSITAS) ================= */
+section.profil-universitas {
+  background-color: #3c81c7;
+  color: white;
+  width: 100%;
+  padding: 60px 20px;
+}
+
+.profil-universitas .container {
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.title-sub {
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.title-main {
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+/* Garis putih di bawah judul */
+.line {
+  width: 80%;       
+  height: 3px;
+  background-color: white;
+  margin: 0 auto 40px auto; /* auto biar rata tengah */
+  border-radius: 2px;
+}
+
+
+/* Statistik (2 atas, 2 tengah, 1 bawah rata tengah) */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 kolom fix */
+  gap: 2rem;
+  justify-items: center;  /* biar isi tiap grid center */
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  color: #fbbf24;
+  font-weight: 900;
+  font-size: 2.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Biar item terakhir (mahasiswa) rata tengah di bawah */
+.stats .stat-item:last-child {
+  grid-column: span 2;   /* ambil 2 kolom sekaligus */
+  justify-self: center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media screen and (max-width: 900px) {
+  .section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .section img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+  }
+
+  .section-text {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .navbar .search-box {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+/* ================= INFORMASI (ARTIKEL POPULER) ================= */
+ #artikelpopuler {
+  background-color: #3c81c7; 
+  padding: 60px 20px;
+}
+  #artikelpopuler h2 {
+  color: white;
+  font-weight: 700;
+  font-size: 1.875rem; /* 30px */
+  text-align: center;
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.5px;
+}
+  /* Grid untuk kartu */
+#artikelpopuler .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem; /* agak diperlebar biar lega */
+  max-width: 1080px;
+  margin: 0 auto;
+}
+/* Card */
+#artikelpopuler article {
+  background: #004c99;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+#artikelpopuler article:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.artikel-deskripsi {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;   /* maksimal 3 baris */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Gambar */
+#artikelpopuler article img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+/* Konten card */
+#artikelpopuler article .p-5 {
+  padding: 1.2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#artikelpopuler article h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+  color: white;
+}
+#artikelpopuler article p {
+  font-size: 0.9rem;
+  color: #f1f1f1;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+/* Tombol "Lihat Artikel Lainnya" */
+#artikelpopuler .btn-lihat {
+  display: block;
+  width: fit-content;
+  margin: 40px auto 0 auto;
+  padding: 10px 25px;
+  background: #fbbf24;
+  color: #004c99;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+#artikelpopuler .btn-lihat:hover {
+  background: #e0a91e;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* ================= FAKULTAS (Fakultas Ilmu Komputer) ================= */
+.profil-fakultas-ilmu-komputer {
+  background-color: #1E5DF5; 
+  width: 100%;
+  min-height: 100vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; 
+  padding: 60px 20px;
+}
+.profil-fakultas-ilmu-komputer img {
+  width: 600px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+.profil-fakultas-ilmu-komputer .section-text {
+  max-width: 600px;
+}
+.profil-fakultas-ilmu-komputer .section-text h2 {
+  font-size: 40px;
+  color: white;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-align: left;
+}
+.profil-fakultas-ilmu-komputer .section-text p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: white;
+  text-align: justify;
+}
+/* Tombol Selengkapnya */
+#fakultasilmukomputer .btn-lihat {
+  display: block;
+  width: fit-content;
+  align-items: left; 
+  margin: 40px auto 0 auto;
+  padding: 10px 25px;
+  background: #fbbf24;
+  color: #004c99;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* ================= FAKULTAS (Fakultas Ekonomi & Bisnis) ================= */
+.profil-fakultas-ekonomi-bisnis {
+  background-color: #1E5DF5; 
+  width: 100%;
+  min-height: 100vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; 
+  padding: 60px 20px;
+}
+.profil-fakultas-ekonomi-bisnis img {
+  width: 600px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+.profil-fakultas-ekonomi-bisnis .section-text {
+  max-width: 600px;
+}
+.profil-fakultas-ekonomi-bisnis .section-text h2 {
+  font-size: 40px;
+  color: white;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-align: left;
+}
+.profil-fakultas-ekonomi-bisnis .section-text p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: white;
+  text-align: justify;
+}
+/* Tombol Selengkapnya */
+#fakultasekonomidanbisnis .btn-lihat {
+  display: block;
+  width: fit-content;
+  align-items: left; 
+  margin: 40px auto 0 auto;
+  padding: 10px 25px;
+  background: #fbbf24;
+  color: #004c99;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* ================= FAKULTAS (Fakultas Teknik) ================= */
+.profil-fakultas-teknik {
+  background-color: #1E5DF5; 
+  width: 100%;
+  min-height: 100vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; 
+  padding: 60px 20px;
+}
+.profil-fakultas-teknik img {
+  width: 600px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+.profil-fakultas-teknik .section-text {
+  max-width: 600px;
+}
+.profil-fakultas-teknik .section-text h2 {
+  font-size: 40px;
+  color: white;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-align: left;
+}
+.profil-fakultas-teknik .section-text p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: white;
+  text-align: justify;
+}
+/* Tombol Selengkapnya */
+#fakultasteknik .btn-lihat {
+  display: block;
+  width: fit-content;
+  align-items: left; 
+  margin: 40px auto 0 auto;
+  padding: 10px 25px;
+  background: #fbbf24;
+  color: #004c99;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* ================= FAKULTAS (Fakultas Kedokteran) ================= */
+.profil-fakultas-kedokteran {
+  background-color: #1E5DF5; 
+  width: 100%;
+  min-height: 100vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; 
+  padding: 60px 20px;
+}
+.profil-fakultas-kedokteran img {
+  width: 600px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+.profil-fakultas-kedokteran .section-text {
+  max-width: 600px;
+}
+.profil-fakultas-kedokteran .section-text h2 {
+  font-size: 40px;
+  color: white;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-align: left;
+}
+.profil-fakultas-kedokteran .section-text p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: white;
+  text-align: justify;
+}
+/* Tombol Selengkapnya */
+#fakultaskedokteran .btn-lihat {
+  display: block;
+  width: fit-content;
+  align-items: left; 
+  margin: 40px auto 0 auto;
+  padding: 10px 25px;
+  background: #fbbf24;
+  color: #004c99;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* ================= KONTAK ================= */
+/* Bagian section logo */
+.logo-section {
+  background-color: #004aad; /* biru */
+  text-align: center;        /* isi section rata tengah */
+  padding: 60px 20px;
+}
+
+/* Teks dengan garis kiri kanan */
+.title-with-lines {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;      /* sedikit lebih besar */
+  font-weight: 900;     /* lebih bold */
+  margin-bottom: 30px;
+  text-transform: uppercase; /* opsional biar ala-ala universitas */
+}
+
+.title-with-lines::before,
+.title-with-lines::after {
+  content: "";
+  flex: 1;
+  border-top: 6px solid white; /* garis putih lebih tebal */
+  margin: 0 20px;
+}
+
+/* Logo bulat */
+.logo-container {
+  display: flex;
+  justify-content: center; /* pastikan di tengah horizontal */
+  align-items: center;     /* center vertical (kalau ada tinggi lebih) */
+}
+
+.logo-container img {
+  width: 500px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 50%;       /* bikin bulat */
+}
